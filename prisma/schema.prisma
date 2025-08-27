@@ -17,6 +17,7 @@ model User {
   id        String   @id @default(cuid())
   name      String
   email     String   @unique
+  login     String   @unique
   password  String
   roles     Role[]   @relation("UserRoles")
   createdAt DateTime @default(now())

@@ -22,9 +22,10 @@ async function main() {
     update: {},
     create: {
       name: 'Admin',
+      login: 'admin',
       email: 'admin@example.com',
       password: passwordHash,
-      roles: adminRole ? { connect: [{ id: adminRole.id }] } : undefined,
+      ...(adminRole && { roles: { connect: [{ id: adminRole.id }] } }),
     },
   });
 }
